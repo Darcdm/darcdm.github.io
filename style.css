@@ -1,0 +1,123 @@
+/* Portfolio page: the piece layer.
+   Colours, surfaces and components come from the brand kit (v1.0):
+     brand-base.css  the base: fonts, surfaces, card, pin, button, lanyard
+     mood-site.css   the Site mood: washed denim and twill, mint stitching, chambray
+   Copy both from the vault master (QA/Me/Brand/Brand kit/) unchanged.
+   This file only lays the page out. No colour values here: use the kit's variables.
+   Surfaces by section: dark (header, hero, Bring me in, Talks, Contact),
+   mid (What changes, About), chambray (Known for, Ideas).
+   The lanyard is the only divider between sections.
+   The previous version is kept in ../_previous/v1 earthy green/ */
+:root { --wrap: 68rem; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body { margin: 0; background: var(--dark); color: var(--on); font-size: 1.125rem; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+h1, h2, h3, h4 { color: inherit; margin: 0 0 .5em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.2rem; margin-bottom: .4rem; }
+p { margin: 0 0 1em; max-width: 50ch; } /* about 75 characters a line at most, easier to track (Atkinson's digits are wide, so 50ch, not 75ch) */
+a:hover { text-decoration-color: currentColor; }
+
+/* Header */
+.site-header { border-bottom: 1px solid color-mix(in srgb, var(--on) 10%, transparent); }
+.header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-top: .6rem; padding-bottom: .6rem; }
+.name { font-family: var(--font-head); font-weight: 700; color: var(--on); text-decoration: none; font-size: 1.1rem; }
+.site-header ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 .9rem; margin: 0; padding: 0; }
+/* Tap targets at least 24px tall, so wrapped rows on phones don't get missed */
+.site-header nav a { display: inline-block; padding: .35rem .15rem; line-height: 1.4; color: var(--text-muted); text-decoration: none; font-size: .98rem; }
+.site-header nav a:hover { color: var(--on); text-decoration: underline; text-decoration-color: var(--c1); }
+
+/* Hero */
+.hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+.hero-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.label { font-size: .95rem; letter-spacing: .05em; color: var(--text-muted); display: flex; align-items: center; gap: .55rem; }
+.hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1; margin-top: .3rem; }
+.hero .sub { font-size: 1.25rem; max-width: 34rem; }
+.text-link { color: var(--on); text-decoration-color: var(--c1); }
+.hero-photo { margin: 0; }
+.hero-photo img { border-radius: var(--radius); box-shadow: 0 0 0 1px color-mix(in srgb, var(--on) 10%, transparent); }
+figcaption { font-size: .85rem; color: var(--text-muted); margin-top: .5rem; }
+
+.where-rows { margin: 1.6rem 0 0; padding-top: .9rem; border-top: 1px solid color-mix(in srgb, var(--on) 10%, transparent); font-size: .98rem; color: var(--text-muted); }
+.where-rows div { margin-bottom: .3rem; }
+.where-rows dt { display: inline; font-weight: 700; color: var(--on); margin-right: .4rem; }
+.where-rows dd { display: inline; margin: 0; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.4rem; }
+
+/* Sections */
+.section { padding: clamp(3rem, 7vw, 5rem) 0; }
+.intro { color: var(--text-muted); max-width: 50ch; margin-bottom: 2rem; }
+.subhead { margin-top: 3rem; }
+
+/* Card grids */
+.cards { display: grid; gap: 1.25rem; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.cards.ideas { align-items: start; }
+.card h3 { margin-bottom: .4rem; }
+.card p { font-size: 1rem; }
+.card--sticker p:not(:last-child) { color: var(--ink-muted); }
+.card--sticker a { font-weight: 700; }
+.case .where { font-size: .92rem; color: var(--link); margin-top: -.2rem; font-weight: 700; }
+
+/* A plain card on chambray needs a quiet edge to sit apart from the section */
+:is(.surface-light, .surface-alt) .card:not(.card--sticker):not(.stitched) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+
+/* Quotes (hidden until there are real reviews) */
+.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+/* Talks: stitched cards on denim */
+.talk { padding: 1.6rem 1.7rem 1.3rem; margin-bottom: 1.25rem; }
+.talk.with-photo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: start; }
+.talk h3 { font-size: 1.5rem; margin-bottom: .15em; padding-right: 0; }
+.talk .sub { font-style: italic; color: var(--text-muted); margin-bottom: .4em; }
+.talk .meta { font-size: .95rem; color: var(--text-muted); }
+/* A hollow dot: colour belongs to concepts, and these lines aren't one */
+.talk .meta::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; border: 2px solid currentColor; margin-right: .5rem; vertical-align: middle; }
+.talk-body { max-width: 44rem; }
+.talk-body > :last-child { margin-bottom: 0; }
+.talk-photo { margin: 0; }
+.talk-photo img { border-radius: var(--radius); }
+.links { font-weight: 700; }
+
+.kit { margin-top: 1.5rem; border-radius: var(--radius); background: color-mix(in srgb, var(--on) 7%, transparent); }
+.kit summary { cursor: pointer; padding: 1rem 1.4rem; font-weight: 700; }
+.kit-body { padding: 0 1.4rem 1.2rem; }
+.kit-body h3 { font-size: 1.05rem; margin-top: 1rem; }
+
+/* Ideas: toggle cards. The heading and line are the card; the toggle only opens the list */
+.thread { font-style: italic; color: var(--ink-muted); }
+.toggle-card summary { font-size: 1rem; }
+.toggle-card details[open] .pieces { margin-top: .8rem; padding-top: .8rem; border-top: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent); }
+.pieces { margin: 0; padding-left: 1.1rem; font-size: 1rem; }
+.pieces li { margin-bottom: .45rem; }
+.pieces li::marker { color: var(--concept-text); }
+.pod .links { margin: .8rem 0 0; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.motto { font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; color: var(--link); }
+.about-photo { margin: 0; }
+.about-photo img { border-radius: var(--radius); }
+
+/* Footer: a step darker than the denim */
+.site-footer { background: color-mix(in srgb, var(--dark) 80%, #000); padding: 1.5rem 0; font-size: .92rem; color: var(--text-muted); }
+.site-footer a { color: var(--on); }
+
+/* Narrow screens */
+@media (max-width: 52rem) {
+  .hero-grid, .about-grid, .talk.with-photo { grid-template-columns: 1fr; }
+  .hero-photo { max-width: 22rem; }
+  .cards.three, .cards.two, .quotes { grid-template-columns: 1fr; }
+}
+
+/* Outbound links open in a new tab: show it, and say it to screen readers */
+a[target="_blank"]::after { content: "\00a0\2197"; font-weight: 400; }
+a[target="_blank"]::after { content: "\00a0\2197" / " (opens in a new tab)"; }

@@ -1,0 +1,28 @@
+/* MOOD · Site · v1.0 · 2 December 2026
+   Washed denim and twill, mint stitching, on chambray (washed light denim).
+   The default: the portfolio site, and talks with no reason to be louder or quieter.
+   Use with <html data-mood="site">, after brand-base.css. */
+[data-mood="site"] {
+  /* Dark end of the ladder */
+  --dark: #2B2E33;      /* washed denim */
+  --mid: #3E4A4F;       /* slate */
+  --on: #ECE8DF;        /* text on dark: off-white, 11:1 */
+  --on-muted: #B9B6AC;  /* 6.7:1 on dark */
+
+  /* Light end: chambray */
+  --light: #E9EDF1; --light-alt: #DAE1E8; --card: #F8FAFB; --ink: #1F2B33; --ink-muted: #4A5863;
+
+  /* Concept colours. cN for fills and on dark; cN-text for text on light */
+  --c1: #8EEBC8; --c1-text: #1A6B52; /* Quality through Happiness: mint */
+  --c2: #C5A8FF; --c2-text: #6B47B8; /* Quality Voyeur: lilac */
+  --c3: #FFE38A; --c3-text: #7A5A00; /* Squiggly Lives: butter */
+  --c4: #FF8FC0; --c4-text: #A8336E; /* wildcard: pink, rare */
+
+  /* Shape and texture */
+  --radius: 10px;
+  --border: 0px;
+  --stitch-width: 2px;
+  --hatch-mix: 62%;
+  --texture: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px); /* twill */
+  --texture-size: auto;
+}
